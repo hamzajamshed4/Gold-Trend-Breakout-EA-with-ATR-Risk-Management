@@ -1,0 +1,4 @@
+{
+  "name": "Gold Trend Breakout EA",
+  "install": "bash scripts/install.sh"
+}
