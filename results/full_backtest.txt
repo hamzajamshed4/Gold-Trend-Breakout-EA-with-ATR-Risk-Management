@@ -1,0 +1,14 @@
+=== Full-Period Backtest (GC=F / XAUUSD proxy) ===
+Period: 2019-01-02 → 2026-08-27
+Initial cash:     100,000.00
+Final equity:     122,771.65
+Net PnL:          22,771.65
+Total return:     22.77%
+Total trades:     46
+Wins / Losses:    23 / 23
+Win rate:         50.00%
+Profit factor:    1.8529
+Sharpe ratio:     0.8832
+Max drawdown:     10.09%
+Avg trade PnL:    495.0358
+Params: {'ema_fast': 50, 'ema_slow': 200, 'donchian_period': 20, 'close_confirm_pct': 0.25, 'atr_period': 14, 'atr_stop_mult': 2.0, 'reward_risk_ratio': 2.0, 'risk_per_trade': 0.01, 'max_daily_loss': 0.03, 'max_trades_per_day': 5, 'min_size': 0.01, 'contract_size': 1.0, 'printlog': False}

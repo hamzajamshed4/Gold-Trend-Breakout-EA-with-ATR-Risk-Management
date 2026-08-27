@@ -1,0 +1,63 @@
+# XAUUSD Donchian + EMA Trend Breakout Bot — default configuration
+# Data source: Yahoo Finance COMEX Gold Futures (GC=F) as XAUUSD proxy
+
+data:
+  symbol: "GC=F"
+  source: "yahoo_finance"
+  # GC=F is COMEX gold futures — the standard liquid proxy for spot XAUUSD
+  # when broker spot feeds are unavailable. Prices are in USD per troy ounce.
+  start: "2019-01-01"
+  end: null  # null = today
+  interval: "1d"
+  cache_path: "data/GC_F_daily.csv"
+
+strategy:
+  ema_fast: 50
+  ema_slow: 200
+  donchian_period: 20
+  # Optional close confirmation: breakout candle must close in top/bottom X% of range
+  # Set to null to disable. 0.25 = close in top/bottom 25% of candle range.
+  close_confirm_pct: 0.25
+  atr_period: 14
+  atr_stop_mult: 2.0
+  # Take-profit as multiple of stop distance (risk:reward). 2.0 = 1:2 R:R
+  reward_risk_ratio: 2.0
+
+risk:
+  # Fraction of account equity risked per trade (stop distance × size)
+  risk_per_trade: 0.01
+  # Halt new entries once daily realized+unrealized loss reaches this fraction of day-start equity
+  max_daily_loss: 0.03
+  max_trades_per_day: 5
+  # Minimum position size (lots / units). For gold futures proxy we use ounces.
+  min_size: 0.01
+  # Contract size multiplier for sizing (1.0 = trade in price units / ounces)
+  contract_size: 1.0
+
+backtest:
+  initial_cash: 100000.0
+  # Round-trip commission as fraction of trade value (broker + exchange)
+  commission: 0.0002
+  # Half-spread in price points (USD). Gold typical retail spread ~0.30–0.50 USD;
+  # we model 0.40 USD as one-way half-spread applied via slippage.
+  half_spread: 0.40
+  # Additional slippage in price points beyond spread
+  slippage: 0.10
+  # backtrader stake is set dynamically by the strategy
+  printlog: false
+
+walk_forward:
+  # Optimize on in-sample window, validate on following out-of-sample window
+  train_years: 2
+  test_years: 1
+  # Parameter grid explored during optimization (keep small to limit curve-fitting)
+  param_grid:
+    donchian_period: [15, 20, 25]
+    atr_stop_mult: [1.5, 2.0, 2.5]
+    reward_risk_ratio: [1.5, 2.0, 2.5]
+    close_confirm_pct: [null, 0.25]
+
+reporting:
+  # Flag results with win rate >= this threshold as likely bugs / lookahead
+  win_rate_bug_threshold: 0.90
+  results_dir: "results"
